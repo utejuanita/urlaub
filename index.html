@@ -83,10 +83,35 @@ h1{
     color:#fff;
 }
 
+.special-leave{
+    background:#008000 !important;
+    color:#fff;
+}
+
 .info{
     margin-top:20px;
     font-size:14px;
     line-height:1.6;
+}
+
+.selection-mode{
+    padding:4px 8px;
+    border:2px solid transparent;
+    border-radius:4px;
+    color:#fff;
+    cursor:pointer;
+    font:inherit;
+}
+
+.selection-mode[aria-pressed="true"]{
+    border-color:#222;
+    outline:2px solid #fff;
+    outline-offset:-4px;
+}
+
+.selection-mode:focus-visible{
+    outline:2px solid #222;
+    outline-offset:2px;
 }
 
 .legend-box{
@@ -104,7 +129,7 @@ h1{
 <h1>Jahreskalender 2027</h1>
 
 <div id="counter">
-Markiert: <span id="used">0</span> / 30
+Urlaubstage: <span id="used">0</span> / 30
 </div>
 
 <div id="legend">
@@ -128,8 +153,8 @@ Markiert: <span id="used">0</span> / 30
 
 <div class="info">
     <div>
-        <span class="legend-box" style="background:#ff0000;"></span>
-        Ausgewählter Tag
+        <button type="button" class="selection-mode" id="vacation-mode" style="background:#ff0000;" aria-pressed="true">Urlaubstage</button>
+        <button type="button" class="selection-mode" id="special-leave-mode" style="background:#008000;" aria-pressed="false">Sonderurlaub</button>
     </div>
 
     <div>
@@ -146,6 +171,19 @@ Markiert: <span id="used">0</span> / 30
 <script>
 const MAX_SELECTIONS = 30;
 let selectedCount = 0;
+let selectionMode = "selected";
+
+const vacationMode = document.getElementById("vacation-mode");
+const specialLeaveMode = document.getElementById("special-leave-mode");
+
+function toggleSelectionMode(mode){
+    selectionMode = selectionMode === mode ? null : mode;
+    vacationMode.setAttribute("aria-pressed", selectionMode === "selected");
+    specialLeaveMode.setAttribute("aria-pressed", selectionMode === "special-leave");
+}
+
+vacationMode.addEventListener("click", () => toggleSelectionMode("selected"));
+specialLeaveMode.addEventListener("click", () => toggleSelectionMode("special-leave"));
 
 const monthColors = [
     "#FFE5E5", // Januar
@@ -223,20 +261,36 @@ for(let date = new Date(startDate);
     day.title = iso;
 
     day.addEventListener("click", () => {
+        if(!selectionMode){
+            return;
+        }
+
+        if(day.classList.contains(selectionMode)){
+            day.classList.remove(selectionMode);
+            if(selectionMode === "selected"){
+                selectedCount--;
+                used.textContent = selectedCount;
+            }
+            return;
+        }
+
+        if(selectionMode === "selected" && selectedCount >= MAX_SELECTIONS){
+            alert("Maximal 30 Urlaubstage können markiert werden.");
+            return;
+        }
+
         if(day.classList.contains("selected")){
             day.classList.remove("selected");
             selectedCount--;
-            used.textContent = selectedCount;
-            return;
+        }
+        if(day.classList.contains("special-leave")){
+            day.classList.remove("special-leave");
         }
 
-        if(selectedCount >= MAX_SELECTIONS){
-            alert("Maximal 30 Tage können markiert werden.");
-            return;
+        day.classList.add(selectionMode);
+        if(selectionMode === "selected"){
+            selectedCount++;
         }
-
-        day.classList.add("selected");
-        selectedCount++;
         used.textContent = selectedCount;
     });
 
