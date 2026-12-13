@@ -23,6 +23,30 @@ h1{
     margin-bottom:15px;
 }
 
+#category-selector{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.category-button{
+    padding:6px 10px;
+    border:1px solid #999;
+    border-radius:4px;
+    background:#fff;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.category-button.active{
+    box-shadow:0 0 0 2px #222 inset;
+}
+
+.category-button.special-leave{
+    background:#d9f2df;
+}
+
 #legend{
     margin-bottom:20px;
     display:flex;
@@ -83,6 +107,11 @@ h1{
     color:#fff;
 }
 
+.selected-special-leave{
+    background:#008000 !important;
+    color:#fff;
+}
+
 .info{
     margin-top:20px;
     font-size:14px;
@@ -105,6 +134,15 @@ h1{
 
 <div id="counter">
 Markiert: <span id="used">0</span> / 30
+</div>
+
+<div id="category-selector" role="radiogroup" aria-label="Markierungskategorie">
+    <button type="button" class="category-button active" data-category="selected" aria-pressed="true">
+        Ausgewählter Tag
+    </button>
+    <button type="button" class="category-button special-leave" data-category="selected-special-leave" aria-pressed="false">
+        Sonderurlaub Kinder- und Jugendarbeit
+    </button>
 </div>
 
 <div id="legend">
@@ -141,11 +179,30 @@ Markiert: <span id="used">0</span> / 30
         <span class="legend-box" style="background:#8a8a8a;"></span>
         Feiertag
     </div>
+
+    <div>
+        <span class="legend-box" style="background:#008000;"></span>
+        Sonderurlaub Kinder- und Jugendarbeit
+    </div>
 </div>
 
 <script>
 const MAX_SELECTIONS = 30;
 let selectedCount = 0;
+let activeCategory = "selected";
+
+const categoryButtons = document.querySelectorAll(".category-button");
+
+categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        categoryButtons.forEach((item) => {
+            const isActive = item === button;
+            item.classList.toggle("active", isActive);
+            item.setAttribute("aria-pressed", String(isActive));
+        });
+    });
+});
 
 const monthColors = [
     "#FFE5E5", // Januar
@@ -252,8 +309,9 @@ for(let date = new Date(startDate);
         : iso;
 
     day.addEventListener("click", () => {
-        if(day.classList.contains("selected")){
+        if(day.classList.contains("selected") || day.classList.contains("selected-special-leave")){
             day.classList.remove("selected");
+            day.classList.remove("selected-special-leave");
             selectedCount--;
             used.textContent = selectedCount;
             return;
@@ -264,7 +322,7 @@ for(let date = new Date(startDate);
             return;
         }
 
-        day.classList.add("selected");
+        day.classList.add(activeCategory);
         selectedCount++;
         used.textContent = selectedCount;
     });
