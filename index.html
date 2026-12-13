@@ -213,7 +213,8 @@ for(let date = new Date(startDate);
     const firstDay = new Date(2027,0,1);
     const dayOfYear = Math.floor((current - firstDay) / 86400000);
 
-    const week = Math.floor((dayOfYear + firstDay.getDay()) / 7);
+    const mondayOffset = (firstDay.getDay() + 6) % 7;
+    const week = Math.floor((dayOfYear + mondayOffset) / 7);
     const row = weekday === 0 ? 6 : weekday - 1;
 
     day.style.gridColumn = week + 1;
