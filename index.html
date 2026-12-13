@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jahreskalender 2026</title>
+<title>Jahreskalender 2027</title>
 
 <style>
 body{
@@ -101,7 +101,7 @@ h1{
 </head>
 <body>
 
-<h1>Jahreskalender 2026</h1>
+<h1>Jahreskalender 2027</h1>
 
 <div id="counter">
 Markiert: <span id="used">0</span> / 30
@@ -163,25 +163,25 @@ const monthColors = [
 ];
 
 const holidays = new Set([
-    "2026-01-01",
-    "2026-01-06",
-    "2026-04-03",
-    "2026-04-06",
-    "2026-05-01",
-    "2026-05-14",
-    "2026-05-25",
-    "2026-06-04",
-    "2026-10-03",
-    "2026-11-01",
-    "2026-12-25",
-    "2026-12-26"
+    "2027-01-01",
+    "2027-01-06",
+    "2027-04-03",
+    "2027-04-06",
+    "2027-05-01",
+    "2027-05-14",
+    "2027-05-25",
+    "2027-06-04",
+    "2027-10-03",
+    "2027-11-01",
+    "2027-12-25",
+    "2027-12-26"
 ]);
 
 const calendar = document.getElementById("calendar");
 const used = document.getElementById("used");
 
-const startDate = new Date("2026-01-01");
-const endDate = new Date("2026-12-31");
+const startDate = new Date("2027-01-01");
+const endDate = new Date("2027-12-31");
 
 for(let date = new Date(startDate);
     date <= endDate;
@@ -210,7 +210,7 @@ for(let date = new Date(startDate);
         day.classList.add("holiday");
     }
 
-    const firstDay = new Date(2026,0,1);
+    const firstDay = new Date(2027,0,1);
     const dayOfYear = Math.floor((current - firstDay) / 86400000);
 
     const week = Math.floor((dayOfYear + firstDay.getDay()) / 7);
