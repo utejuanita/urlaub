@@ -70,6 +70,10 @@ h1{
     z-index:2;
 }
 
+.friday{
+    background:#ADD8E6 !important;
+}
+
 .weekend{
     background:#bdbdbd !important;
 }
@@ -160,6 +164,11 @@ Urlaubstage: <span id="used">0</span> / 30
     <div>
         <span class="legend-box" style="background:#bdbdbd;"></span>
         Wochenende
+    </div>
+
+    <div>
+        <span class="legend-box" style="background:#ADD8E6;"></span>
+        Freitag
     </div>
 
     <div>
@@ -266,6 +275,10 @@ for(let date = new Date(startDate);
     day.style.backgroundColor = monthColors[month];
 
     const weekday = current.getDay();
+
+    if(weekday === 5){
+        day.classList.add("friday");
+    }
 
     if(weekday === 0 || weekday === 6){
         day.classList.add("weekend");
