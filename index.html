@@ -154,7 +154,7 @@ Urlaubstage: <span id="used">0</span> / 30
 <div class="info">
     <div>
         <button type="button" class="selection-mode" id="vacation-mode" style="background:#ff0000;" aria-pressed="true">Urlaubstage</button>
-        <button type="button" class="selection-mode" id="special-leave-mode" style="background:#008000;" aria-pressed="false">Sonderurlaub</button>
+        <button type="button" class="selection-mode" id="special-leave-mode" style="background:#008000;" aria-pressed="false">Sonderurlaub Kinder- und Jugendarbeit</button>
     </div>
 
     <div>
@@ -203,16 +203,43 @@ const monthColors = [
 const holidays = new Set([
     "2027-01-01",
     "2027-01-06",
-    "2027-04-03",
-    "2027-04-06",
+    "2027-03-08",
+    "2027-04-02",
+    "2027-04-04",
+    "2027-04-05",
     "2027-05-01",
-    "2027-05-14",
-    "2027-05-25",
-    "2027-06-04",
+    "2027-05-06",
+    "2027-05-16",
+    "2027-05-17",
+    "2027-06-03",
+    "2027-08-08",
     "2027-10-03",
+    "2027-10-31",
     "2027-11-01",
+    "2027-11-17",
     "2027-12-25",
     "2027-12-26"
+]);
+
+const holidayNames = new Map([
+    ["2027-01-01", "Neujahr"],
+    ["2027-01-06", "Heilige Drei Könige"],
+    ["2027-03-08", "Internationaler Frauentag"],
+    ["2027-04-02", "Karfreitag"],
+    ["2027-04-04", "Ostersonntag"],
+    ["2027-04-05", "Ostermontag"],
+    ["2027-05-01", "Tag der Arbeit"],
+    ["2027-05-06", "Christi Himmelfahrt"],
+    ["2027-05-16", "Pfingstsonntag"],
+    ["2027-05-17", "Pfingstmontag"],
+    ["2027-06-03", "Fronleichnam"],
+    ["2027-08-08", "Augsburger Hohes Friedensfest"],
+    ["2027-10-03", "Tag der Deutschen Einheit"],
+    ["2027-10-31", "Reformationstag"],
+    ["2027-11-01", "Allerheiligen"],
+    ["2027-11-17", "Buß- und Bettag"],
+    ["2027-12-25", "1. Weihnachtstag"],
+    ["2027-12-26", "2. Weihnachtstag"]
 ]);
 
 const calendar = document.getElementById("calendar");
@@ -258,7 +285,9 @@ for(let date = new Date(startDate);
     day.style.gridColumn = week + 1;
     day.style.gridRow = row + 1;
 
-    day.title = iso;
+    day.title = holidayNames.has(iso)
+        ? holidayNames.get(iso) + " (" + iso + ")"
+        : iso;
 
     day.addEventListener("click", () => {
         if(!selectionMode){
